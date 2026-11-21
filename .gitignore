@@ -33,6 +33,7 @@ build/
 # Research output — local only
 research/
 reports/
+docs/
 
 # Secrets — never commit credentials
 mailgun.txt
