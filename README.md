@@ -23,8 +23,8 @@ Fill `.env` locally. Required pipeline credentials are `OPENAI_API_KEY`,
 `EMAIL_USER` and `EMAIL_PASS`. Newsletter delivery uses `RESEND_API_KEY`;
 LinkedIn posting requires its separate OAuth credentials. Never commit secrets.
 
-Retain the configured external PostgreSQL proxy
-`caboose.proxy.rlwy.net:21688`. Do not replace it with a Railway internal URL.
+Set `DATABASE_URL` in your private local environment using the connection
+details managed by Railway. Never publish database connection details.
 For a fresh PostgreSQL database, review and explicitly apply the schema:
 
 ```bash
