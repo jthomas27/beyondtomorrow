@@ -5,7 +5,7 @@
 # Edit this file to add/remove approved domains and API configurations.
 # Changes here are picked up at agent startup — no code changes needed.
 #
-# See docs/SOURCES.md for the full annotated reference table and API notes.
+# See docs/research/SOURCES.md for the full annotated reference table and API notes.
 
 # ---------------------------------------------------------------------------
 # Search engine backends
@@ -386,6 +386,18 @@ approved_domains:
     notes: "U.S. Department of the Treasury — official policy statements, OFAC sanctions, and economic reports (includes home.treasury.gov)"
 
   # --- Economics / investment risk ------------------------------------------
+
+  - domain: bea.gov
+    category: economics
+    credibility: 5
+    primary: true
+    notes: "U.S. Bureau of Economic Analysis — official national and regional economic accounts, including GDP, personal income, consumer spending, international trade, and industry data."
+
+  - domain: census.gov
+    category: economics
+    credibility: 5
+    primary: true
+    notes: "U.S. Census Bureau — official population, demographic, business, and economic census and survey data; prefer original tables and releases."
 
   - domain: sec.gov
     category: economics

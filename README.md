@@ -69,9 +69,9 @@ or dependency upgrade is required for this restructure.
 
 ## Project guide
 
-- [Codex workspace and skills](docs/CODEX_WORKFLOW.md)
-- [Architecture and module ownership](docs/CODEBASE_STRUCTURE.md)
-- [Email jobs, publishing receipts and delivery recovery](docs/DELIVERY_RECOVERY.md)
+- [Codex workspace and skills](docs/codex/CODEX_WORKFLOW.md)
+- [Architecture and module ownership](docs/architecture/CODEBASE_STRUCTURE.md)
+- [Email jobs, publishing receipts and delivery recovery](docs/pipeline/DELIVERY_RECOVERY.md)
 - [Ghost theme build, deployment and rollback](theme/README.md)
 - [Deployment, schema migrations and rollback](infra/README.md)
 - [Service inventory](infra/services.json)

@@ -39,7 +39,7 @@ their existing objects; fresh databases require the explicit migration command.
 
 Migration `0002_delivery_and_email_jobs.sql` adds durable requests, publication
 receipts and recipient delivery state. Apply it before deploying the hardened
-worker. See [delivery recovery](../docs/DELIVERY_RECOVERY.md) for lease recovery,
+worker. See [delivery recovery](../docs/pipeline/DELIVERY_RECOVERY.md) for lease recovery,
 explicit retries, sender authentication and ambiguous provider outcomes.
 
 ## Ghost/MySQL upgrades
@@ -70,5 +70,5 @@ The service named `ghost-mysql8-validation` is the live MySQL service. The
 separate `ghost-validation` application was temporary. Do not confuse them.
 
 The legacy MySQL and temporary Ghost deployments were stopped on 26 October
-2026 with their volumes retained. See [cost controls](../docs/COST_CONTROL.md)
+2026 with their volumes retained. See [cost controls](../docs/operations/COST_CONTROL.md)
 for the live MySQL memory settings, billing thresholds and configuration rollback.

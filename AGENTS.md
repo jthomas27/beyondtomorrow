@@ -2,25 +2,37 @@
 
 Project guidance for Codex. Read this before editing files or running commands.
 Use this file for standing rules, `.agents/skills/` for reusable operational
-workflows, and `docs/OPERATIONS.md` only for the service details a task needs.
+workflows, and `docs/pipeline/PIPELINE_OPERATIONS.md` only for the service details a task
+needs.
 Application-agent prompts remain in `config/prompts.yaml` and
 `pipeline/definitions.py`; they configure the publication pipeline.
 
 ## Execution Preferences
 
-- Carry out explicitly requested work without repeatedly asking for confirmation.
-- Use the smallest set of checks relevant to the task.
-- Do not run full test suites, browser tests, or unrelated integration checks
-  unless explicitly requested or directly necessary.
+- Treat a clear request to perform a task as authorization for the necessary,
+  routine steps. Do not ask for confirmation again for the same task or for
+  each implementation step. If the user explicitly requests a commit, push,
+  deployment, or publication, treat the steps required to carry it out as
+  authorized; do not add a separate conversational approval gate.
+- Make reasonable choices for non-blocking details and proceed. Before asking a
+  question, check the conversation, workspace state, applicable instructions,
+  and relevant skills for an existing answer or authorization.
+- Do not ask for approval for read-only inspection, reversible workspace edits,
+  or the smallest relevant checks. Ask only when essential information is
+  missing, the action would exceed the user's stated scope, or a destructive or
+  irreversible action is not clearly authorized.
+- Follow platform permission boundaries. If a platform escalation is required,
+  request it once for the specific action and explain why; never bypass it or
+  retry after a denial or cancellation.
+- Use the smallest set of checks relevant to the task. Do not run full test
+  suites, browser tests, or unrelated integration checks unless explicitly
+  requested or directly necessary.
 - For deployments, run relevant tests, deploy, and perform one status check.
   If still building, report that status rather than repeatedly polling.
-- Reuse existing approvals and approved command prefixes.
-- Request additional approval only when required by platform permissions or
-  when an action exceeds the user's authorised scope.
-- If permission blocks progress, explain the blocker once. Do not repeatedly
-  retry equivalent commands or trigger repeated approval prompts. An approval
-  that was denied or cancelled is not permission to try another route.
-- Keep progress updates and final responses concise.
+- Keep progress updates and final responses concise and substantive. Do
+  independent work while waiting for genuinely blocking input, then report
+  completed actions and outcomes without adding a confirmation prompt.
+- Preserve credential protection and required platform permission boundaries.
 - These preferences supersede broader verification recommendations in this
   project's documentation and skills, while preserving credential protection
   and required platform permission boundaries.
@@ -85,17 +97,6 @@ selects a skill explicitly. Existing authorisation is not a reason to ask again.
 | [refresh-linkedin-token](.agents/skills/refresh-linkedin-token/SKILL.md) | Requested OAuth refresh |
 | [deploy-worker](.agents/skills/deploy-worker/SKILL.md) | Worker releases with one status check |
 
-See `docs/CODEX_WORKFLOW.md` for workspace layout and `docs/SKILLS.md` for examples.
+See `docs/codex/CODEX_WORKFLOW.md` for workspace layout and `docs/codex/SKILLS.md` for examples.
 Personal Codex preferences remain in the user's own configuration; never put
 credentials in project instruction files, skills or shared Codex settings.
-
-## Authorised Ghost/MySQL recovery exception — 24 October 2026
-
-The user explicitly approved the migration described in
-`ghost-migration-validation-2026-10-24.md`, including a narrow exception to
-Hard Rule 6: direct writes for an isolated MySQL 8 restore/validation and
-coordinated database credential changes are authorised for this recovery.
-Preserve the original MySQL 9 data. Validate the replacement before production
-cutover. This does not authorise unrelated database writes.
-Do not ask the user to reconfirm this scope. Platform permission boundaries
-and credential protection still apply.
