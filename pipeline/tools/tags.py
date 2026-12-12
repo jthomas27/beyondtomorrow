@@ -12,9 +12,10 @@ for science/psychology topics it sometimes applies only granular subtopic tags
 (e.g. ``Biology``, ``Psychology``) and omits the parent nav tag — so the post
 shows under "All" but no category tab.
 
-``normalise_tags`` guarantees that every recognised subtopic's parent nav tag
-is present in the final tag list, without removing the original tags. This is a
-deterministic safety net independent of the LLM.
+``normalise_tags`` canonicalises category spelling and punctuation, then
+guarantees that every recognised subtopic's parent nav tag is present. Other
+supporting tags are preserved. This is a deterministic safety net independent
+of the LLM.
 """
 
 from __future__ import annotations
@@ -94,18 +95,31 @@ _PARENT: dict[str, str] = {
 }
 
 _NAV_LOWER = {t.lower(): t for t in NAV_TAGS}
+_NAV_COMPACT = {"".join(ch for ch in tag.lower() if ch.isalpha()): tag for tag in NAV_TAGS}
+_NAV_SPELLING_FIXES = {"sceince": "Science"}
 
 
 def _split(tags_str: str) -> list[str]:
     return [t.strip() for t in tags_str.split(",") if t.strip()]
 
 
-def normalise_tags(tags_str: str) -> str:
-    """Ensure at least one nav tag is present, preserving the original tags.
+def _canonicalise_nav_tag(tag: str) -> str:
+    """Return the canonical spelling for category tags and known variants."""
+    stripped = tag.strip().strip("[](){}<>\"'`.,:; ")
+    lowered = stripped.lower()
+    if lowered in _NAV_LOWER:
+        return _NAV_LOWER[lowered]
+    compact = "".join(ch for ch in lowered if ch.isalpha())
+    if compact in _NAV_COMPACT:
+        return _NAV_COMPACT[compact]
+    return _NAV_SPELLING_FIXES.get(compact, tag.strip())
 
-    For every tag that maps to a parent nav tag, that nav tag is added to the
-    list if not already present. Original tags and their order are preserved;
-    inferred nav tags are appended. Returns a comma-separated string.
+
+def normalise_tags(tags_str: str) -> str:
+    """Canonicalise category variants and ensure a nav tag is present.
+
+    Missing parent nav tags are inferred from supporting tags. Supporting tags
+    and their order are preserved; inferred nav tags are appended.
 
     If no tag maps to a nav parent and none is present, the input is returned
     unchanged (the publisher cannot safely guess a category).
@@ -113,6 +127,19 @@ def normalise_tags(tags_str: str) -> str:
     tags = _split(tags_str)
     if not tags:
         return tags_str
+
+    # Correct category spelling and boundary punctuation before checking for
+    # nav tags. Keep supporting tags unchanged and preserve order.
+    tags = [_canonicalise_nav_tag(tag) for tag in tags]
+    deduplicated: list[str] = []
+    seen_nav: set[str] = set()
+    for tag in tags:
+        if tag in NAV_TAGS:
+            if tag in seen_nav:
+                continue
+            seen_nav.add(tag)
+        deduplicated.append(tag)
+    tags = deduplicated
 
     present_lower = {t.lower() for t in tags}
 

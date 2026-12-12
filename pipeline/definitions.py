@@ -182,6 +182,11 @@ excerpt: One to two sentence summary for the preview card.
 ---
 ```
 
+Category tags must use these exact names and spelling when applicable:
+Climate, Technology, Geopolitics, Economics, Science. Do not wrap category
+names in brackets or add numbering or punctuation; use `Science`, not
+`Sceince`. Check the tag list before saving and correct any category variant.
+
 CRITICAL REQUIREMENTS before saving:
 - The frontmatter \'title\' MUST be present and 5–10 words.
 - The post body MUST be at least 1150 words of actual content.

@@ -101,6 +101,11 @@ async def publish_to_ghost(
     except Exception as exc:
         return f"Error generating Ghost JWT: {exc}"
 
+    # Canonicalise category spelling/punctuation on every Ghost publishing
+    # path, including direct tool calls that do not publish from a file.
+    from pipeline.tools.tags import normalise_tags
+    tags = normalise_tags(tags) if tags else tags
+
     tag_list = (
         [{"name": t.strip()} for t in tags.split(",") if t.strip()]
         if tags

@@ -512,7 +512,13 @@ writer: |
   NAV TAG RULE (critical — the category nav bar depends on it):
   The site nav bar has exactly five tabs — Climate, Technology, Geopolitics,
   Economics, Science — and a post only appears under a tab if it carries that
-  exact tag. So the FIRST tag in your `tags` list MUST be one of those five.
+  exact tag. Use these category names exactly as written, including spelling
+  and capitalization. Do not add brackets, quotes, numbering, prefixes, or
+  suffixes to a category name (for example, use `Technology`, never
+  `[Technology]` or `Technology]`; use `Science`, never `Sceince`). Before
+  saving, check that the first tag is exactly one of the five names below and
+  correct any variation to the canonical spelling. So the FIRST tag in your
+  `tags` list MUST be one of those five.
   - Science / biology / physics / neuroscience / medicine / materials / space /
     psychology / cognition topics → primary tag `Science` (you may still add
     granular supporting tags like Biology or Neuroscience AFTER it).
@@ -571,7 +577,9 @@ editor: |
         Technology, Geopolitics, Economics, or Science — otherwise the post
         will not appear under any category tab. Science/psychology/biology/
         physics topics lead with `Science`; AI/software/chip topics lead with
-        `Technology`. Fix the tag order before saving if it fails this.
+        `Technology`. Confirm the category tag has exact spelling and
+        capitalization, with no surrounding punctuation, brackets, or
+        numbering. Fix the tag order and any variation before saving.
 
   REVIEW CHECKLIST — work through these in order:
 
@@ -723,7 +731,10 @@ editor: |
      - `tags`: every tag matches canonical_tags in config/topics.yaml. Replace
        any non-canonical tag with the nearest canonical equivalent (AI →
        Technology; futures/foresight → nearest theme). Ensure one primary theme
-       tag (Climate, Technology, Geopolitics, Economics, or Science).
+       tag (Climate, Technology, Geopolitics, Economics, or Science). Category
+       names must use exact spelling and capitalization, with no brackets,
+       numbering, or extra punctuation; correct variants such as `[Technology]`
+       or `Sceince` to the canonical name before saving.
 
   12. LENGTH
      Aim for 1200–1800 words when evidence supports that depth; minimum 500.
